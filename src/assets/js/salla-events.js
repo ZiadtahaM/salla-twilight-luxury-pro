@@ -3,14 +3,20 @@
  * Attaches to Salla Twilight JavaScript SDK events on the storefront.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (typeof salla === 'undefined') {
+let onItemAddedHandler = null;
+
+function setupSallaCartListeners() {
+  if (typeof salla === 'undefined' || !salla.cart || !salla.cart.event) {
     console.warn('Salla Twilight SDK is not loaded. Operating in offline/fallback mode.');
     return;
   }
 
-  // 1. Listen for Add to Cart events
-  salla.cart.event.onItemAdded((response) => {
+  // Teardown previous listener if attached to avoid memory leaks and duplicate triggers
+  if (onItemAddedHandler && typeof salla.cart.event.offItemAdded === 'function') {
+    salla.cart.event.offItemAdded(onItemAddedHandler);
+  }
+
+  onItemAddedHandler = (response) => {
     console.log('[Salla Event] Item added to cart:', response);
     // Refresh cart summary counter and trigger custom luxury drawer
     const toast = document.getElementById('toast');
@@ -18,7 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.classList.remove('opacity-0', 'pointer-events-none');
       setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 3000);
     }
-  });
+  };
+
+  salla.cart.event.onItemAdded(onItemAddedHandler);
 
   // 2. Listen for Item Removed events
   salla.cart.event.onItemRemoved((response) => {
@@ -29,4 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   salla.wishlist.event.onAdded((response) => {
     console.log('[Salla Event] Added to wishlist:', response);
   });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupSallaCartListeners();
 });

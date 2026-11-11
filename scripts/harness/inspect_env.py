@@ -87,8 +87,16 @@ class EnvironmentInspector:
                 text=True,
                 check=False,
                 shell=True,
+                timeout=10,
             )
             raw_output = res.stdout + res.stderr
+            # Check for authentication failure prompt
+            if "Authentication failed" in raw_output or "visit this link" in raw_output:
+                self.warnings.append("Salla CLI OAuth session expired. Human login required via 'salla login'.")
+                self.details["authenticated"] = False
+                self.details["registered_themes"] = []
+                return
+
             # Strip ANSI escape sequences
             clean_output = re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", raw_output)
 
@@ -112,6 +120,9 @@ class EnvironmentInspector:
                     self.checks_passed.append(f"  Theme ID: {t['id']} | Name: {t['name']} | Status: {t['status']}")
             else:
                 self.warnings.append("No themes detected from 'salla theme list' output")
+        except subprocess.TimeoutExpired:
+            self.warnings.append("Salla CLI timed out (waiting for interactive browser login). Run 'salla login'.")
+            self.details["registered_themes"] = []
         except Exception as exc:
             self.errors.append(f"Error querying 'salla theme list': {exc}")
 

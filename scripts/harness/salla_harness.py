@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Salla Twilight Unified Verification Harness
-Orchestrates static analysis, asset compilation, environment inspection, and git synchronization.
-Evaluates the 7-Tier Salla Readiness Matrix.
+Orchestrates static analysis, asset compilation, environment inspection, git synchronization,
+secret audits, store pre-flight qualification, and tracking event checks.
+Evaluates the Salla Operational Readiness Matrix.
 """
 
 import sys
@@ -16,6 +17,9 @@ from typing import Dict, Any, List
 from validate_theme import ThemeValidator
 from inspect_env import EnvironmentInspector
 from check_git import GitSyncChecker
+from scan_secrets import SecretScanner
+from qualify_store import StoreQualifier
+from verify_tracking import TrackingAuditor
 
 
 class SallaHarness:
@@ -77,12 +81,29 @@ class SallaHarness:
         valid, summary = checker.run()
         return summary
 
+    def run_secrets(self) -> Dict[str, Any]:
+        scanner = SecretScanner(self.theme_root)
+        valid, summary = scanner.run()
+        return summary
+
+    def run_qualify(self) -> Dict[str, Any]:
+        qualifier = StoreQualifier(self.theme_root)
+        valid, summary = qualifier.run()
+        return summary
+
+    def run_tracking(self) -> Dict[str, Any]:
+        auditor = TrackingAuditor(self.theme_root)
+        valid, summary = auditor.run()
+        return summary
+
     def evaluate_matrix(
         self,
         val_res: Dict[str, Any],
         build_res: Dict[str, Any],
         env_res: Dict[str, Any],
         git_res: Dict[str, Any],
+        secret_res: Dict[str, Any],
+        qualify_res: Dict[str, Any],
     ) -> Dict[str, Any]:
         # Check human/browser verification evidence file if present
         evidence_file = self.theme_root / ".scratch" / "salla-harness" / "store_verified.json"
@@ -98,53 +119,68 @@ class SallaHarness:
 
         registered_themes = env_res.get("details", {}).get("registered_themes", [])
         theme_registered = len(registered_themes) > 0
-        preview_active = env_res.get("details", {}).get("preview_daemon_active", False)
+
+        engine_name = qualify_res.get("engine", "UNKNOWN")
+        project_type = qualify_res.get("project_type", "UNKNOWN")
 
         matrix = {
-            "1_SYNTAX_VALID": {
-                "status": "PASS" if val_res.get("valid") else "FAIL",
-                "description": "twilight.json, component files, and Twig hooks pass static analysis",
+            "0_SECRETS_CLEAN": {
+                "status": "PASS" if secret_res.get("valid") else "FAIL",
+                "description": "Zero unmasked OAuth access tokens, passwords, or credentials in files or git",
             },
-            "2_ASSETS_BUILT": {
+            "1_ENGINE_QUALIFIED": {
+                "status": "PASS" if qualify_res.get("valid") else "WARN",
+                "description": f"Identified as {project_type} running {engine_name}",
+            },
+            "2_SYNTAX_VALID": {
+                "status": "PASS" if val_res.get("valid") else "FAIL",
+                "description": "twilight.json, component files, and Twig/React hooks pass static analysis",
+            },
+            "3_ASSETS_BUILT": {
                 "status": "PASS" if build_res.get("valid") else "FAIL",
                 "description": "Production assets compiled into public/app.css and public/app.js",
             },
-            "3_GIT_SYNCED": {
+            "4_GIT_SYNCED": {
                 "status": "PASS" if git_res.get("valid") and not git_res.get("warnings") else "WARN" if git_res.get("valid") else "FAIL",
-                "description": "Local main branch is clean and synchronized with origin/main",
+                "description": "Local branch is clean and synchronized with origin/main",
             },
-            "4_CLI_AUTHENTICATED": {
+            "5_CLI_AUTHENTICATED": {
                 "status": "PASS" if env_res.get("details", {}).get("authenticated") else "FAIL",
                 "description": "Salla CLI authenticated via OAuth config",
             },
-            "5_THEME_REGISTERED": {
+            "6_THEME_REGISTERED": {
                 "status": "PASS" if theme_registered else "FAIL",
                 "description": "Theme ID recognized in Salla Partners Portal",
             },
-            "6_PREVIEW_READY": {
+            "7_PREVIEW_READY": {
                 "status": "PASS" if not env_res.get("errors") else "FAIL",
                 "description": "Streaming preview environment ports and prerequisites ready",
             },
-            "7_STORE_VERIFIED": {
+            "8_STORE_VERIFIED": {
                 "status": "PASS" if store_verified else "PENDING_CONFIRMATION",
-                "description": "Custom components verified rendering in active demo store visual editor",
+                "description": "Storefront verified rendering in active merchant store/editor",
                 "evidence": evidence_meta,
             },
         }
 
         # Calculate overall verdict
         core_pass = (
-            matrix["1_SYNTAX_VALID"]["status"] == "PASS"
-            and matrix["2_ASSETS_BUILT"]["status"] == "PASS"
-            and matrix["4_CLI_AUTHENTICATED"]["status"] == "PASS"
-            and matrix["5_THEME_REGISTERED"]["status"] == "PASS"
+            matrix["0_SECRETS_CLEAN"]["status"] == "PASS"
+            and matrix["2_SYNTAX_VALID"]["status"] == "PASS"
+            and matrix["3_ASSETS_BUILT"]["status"] == "PASS"
+            and matrix["5_CLI_AUTHENTICATED"]["status"] == "PASS"
+            and matrix["6_THEME_REGISTERED"]["status"] == "PASS"
         )
 
         overall_status = "READY_FOR_PREVIEW" if core_pass and not store_verified else "STORE_CONFIRMED" if core_pass and store_verified else "INCOMPLETE"
 
         return {
             "overall_status": overall_status,
+            "project_type": project_type,
+            "engine": engine_name,
             "matrix": matrix,
+            "secrets": secret_res,
+            "qualify": qualify_res,
             "validation": val_res,
             "build": build_res,
             "env": env_res,
@@ -154,9 +190,10 @@ class SallaHarness:
 
 def format_text_report(report: Dict[str, Any]) -> str:
     lines = []
-    lines.append("=" * 66)
-    lines.append(" SALLA TWILIGHT SEVEN-TIER VERIFICATION MATRIX")
-    lines.append("=" * 66)
+    lines.append("=" * 68)
+    lines.append(" SALLA E-COMMERCE OPERATIONAL READINESS MATRIX")
+    lines.append("=" * 68)
+    lines.append(f"Project Type: {report.get('project_type')} | Engine: {report.get('engine')}")
     lines.append("")
 
     matrix = report.get("matrix", {})
@@ -167,20 +204,20 @@ def format_text_report(report: Dict[str, Any]) -> str:
         lines.append(f"{mark:<10} {tier:<20} {desc}")
 
     lines.append("")
-    lines.append("-" * 66)
+    lines.append("-" * 68)
     overall = report.get("overall_status")
     lines.append(f"Overall Platform Status: {overall}")
     if overall == "READY_FOR_PREVIEW":
-        lines.append("Next Step: Run 'salla theme preview -e' and confirm components in Salla Theme Editor.")
+        lines.append("Next Step: Run 'salla theme preview -e' and confirm storefront on active store.")
     elif overall == "STORE_CONFIRMED":
-        lines.append("Next Step: Theme is ready for marketplace publication (salla theme publish).")
-    lines.append("-" * 66)
+        lines.append("Next Step: Storefront verified and ready for client handover.")
+    lines.append("-" * 68)
     return "\n".join(lines)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Salla Twilight Verification Harness")
-    parser.add_argument("command", nargs="?", default="status", choices=["status", "validate", "build", "env", "git-sync"])
+    parser = argparse.ArgumentParser(description="Salla Verification and Delivery Harness")
+    parser.add_argument("command", nargs="?", default="status", choices=["status", "validate", "build", "env", "git-sync", "secrets", "qualify", "tracking"])
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
     parser.add_argument("--skip-build", action="store_true", help="Skip running production build during status evaluation")
     args = parser.parse_args()
@@ -231,10 +268,49 @@ def main():
                 print(f"[FAIL] {err}")
         sys.exit(0 if res.get("valid") else 1)
 
+    elif args.command == "secrets":
+        res = harness.run_secrets()
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            for check in res.get("passed_checks", []):
+                print(f"[PASS] {check}")
+            for err in res.get("errors", []):
+                print(f"[FAIL] {err}")
+        sys.exit(0 if res.get("valid") else 1)
+
+    elif args.command == "qualify":
+        res = harness.run_qualify()
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            for check in res.get("passed_checks", []):
+                print(f"[PASS] {check}")
+            for w in res.get("warnings", []):
+                print(f"[WARN] {w}")
+            for err in res.get("errors", []):
+                print(f"[FAIL] {err}")
+        sys.exit(0 if res.get("valid") else 1)
+
+    elif args.command == "tracking":
+        res = harness.run_tracking()
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            for check in res.get("passed_checks", []):
+                print(f"[PASS] {check}")
+            for w in res.get("warnings", []):
+                print(f"[WARN] {w}")
+            for err in res.get("errors", []):
+                print(f"[FAIL] {err}")
+        sys.exit(0 if res.get("valid") else 1)
+
     elif args.command == "status":
         val_res = harness.run_validate()
+        secret_res = harness.run_secrets()
+        qualify_res = harness.run_qualify()
+
         if args.skip_build:
-            # Check public assets without running full build
             public_dir = harness.theme_root / "public"
             has_css = (public_dir / "app.css").exists()
             has_js = (public_dir / "app.js").exists()
@@ -250,7 +326,7 @@ def main():
         env_res = harness.run_env()
         git_res = harness.run_git()
 
-        report = harness.evaluate_matrix(val_res, build_res, env_res, git_res)
+        report = harness.evaluate_matrix(val_res, build_res, env_res, git_res, secret_res, qualify_res)
 
         if args.json:
             print(json.dumps(report, indent=2))

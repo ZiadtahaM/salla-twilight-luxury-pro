@@ -92,7 +92,7 @@ Production Order Status: **DEVELOPMENT / NOT YET ACCEPTING CUSTOMER PAYMENTS**
   - Salla Remote Preview Proxy Draft: `https://s.salla.sa/design/draft-226958633`
 - Official Salla Preview URL:
 ```text
-https://s.salla.sa/auth/auto?access_token=eyJpdiI6ImJ4bmdQS1NrMU9sTTRtN1lIOE9iK0E9PSIsInZhbHVlIjoiYW9HQ2I0U3pvVmFTa0pKUlREOXMydG0xRDVGbVhFY2lHSE5OMldyYXpFU0dhNXFYM0dnL3JkSmpvR05IVG9CRklnalUzWUl6YlN0RnM5MndiajNnNkE9PSIsIm1hYyI6ImU0MzliNjI3OTQ5ODVhYjM4MWMyMGQzNDgzYWNkYWY3NmU0ZjI4NzkyYzQ0MWQyNDM2Y2UwZmMyYzdlNzk1OTIiLCJ0YWciOiIifQ==&source=partners&url=https%3A%2F%2Fs.salla.sa%2Fdesign%2Fdraft-226958633%3Flegacy=0%26assets_url=http://localhost:8000%26ws_port=8001%26with_editor=false
+https://s.salla.sa/auth/auto?access_token=REDACTED_ACCESS_TOKEN&source=partners&url=https%3A%2F%2Fs.salla.sa%2Fdesign%2Fdraft-226958633%3Flegacy=0%26assets_url=http://localhost:8000%26ws_port=8001%26with_editor=false
 ```
 - Classification: `LIVE_CONNECTED`
 

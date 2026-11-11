@@ -7,7 +7,7 @@ import sys
 # Force UTF-8 stdout on Windows
 sys.stdout.reconfigure(encoding='utf-8')
 
-auth_url = "https://s.salla.sa/auth/auto?access_token=eyJpdiI6Ii9YWG9UZnBVZmlYeDZscDN5aEpCN3c9PSIsInZhbHVlIjoieStFdXFSUnMzMVg5eTFwd0U2dEhjL3FwUlc5RTJIcExSbExxV21VWHJIcjg1RjNjcFZ1Ymg1amVDL3J4eU8yT2RaRnF5L0V6M3pINXZWQWVhWHBLOFE9PSIsIm1hYyI6Ijg4MDQzZmQ0YjZjOWFmYjM2MjZmMTk1MGQ0MTgyZjBkMWNhMTMxOGNlYjI4NTVkMTIxMWQyMGEzZGVlY2E4ODEiLCJ0YWciOiIifQ==&source=partners&url=https%3A%2F%2Fs.salla.sa%2Fdesign%2Fdraft-863961203%3Flegacy=0%26assets_url=http://localhost:8000%26ws_port=8001%26with_editor=false"
+auth_url = "https://s.salla.sa/auth/auto?access_token=REDACTED_ACCESS_TOKEN&source=partners&url=https%3A%2F%2Fs.salla.sa%2Fdesign%2Fdraft-863961203%3Flegacy=0%26assets_url=http://localhost:8000%26ws_port=8001%26with_editor=false"
 
 out_path = Path(r"C:\Users\DevUser\salla-twilight-luxury-pro\screenshots\live_salla_verified_preview.png")
 
