@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>salla-twilight-luxury-pro</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>salla-twilight-luxury-pro</h1>
+<p class="desc">Bespoke Salla Twilight Luxury Pro Theme - Architecture, twilight.json schema, Tw</p>
+
+<article><h1>Salla Twilight Luxury Pro Theme</h1>
+<p>This repository provides the production storefront and theme engineering system for the Salla Twilight engine. It is built on the Twig template architecture and is verified through diagnostic delivery harnesses.</p>
+<h2>Delivery Documentation and Client Handover Suite</h2>
+<p>The repository includes a four-part operational delivery suite located under the <code class="notranslate">docs/delivery/</code> directory:</p>
+<ol>
+<li>Salla Delivery Standard (<code class="notranslate">docs/delivery/SALLA_DELIVERY_STANDARD.md</code>): This document codifies the architectural boundaries between Project Type A and Project Type B. Project Type A handles the customization of a paid theme through the merchant dashboard. Project Type B handles bespoke theme engineering through local source files and the Salla Partners Portal. It also details the difference between Salla Twilight React 2026 and legacy Twig Webpack, the catalog ingestion rules for Salla API v2, and the requirements for pixel event deduplication.</li>
+<li>Client Acceptance Checklist (<code class="notranslate">docs/delivery/ACCEPTANCE_CHECKLIST.md</code>): This document contains the twelve verifiable quality gates that are required for formal client sign-off. These gates cover design fidelity, responsive breakpoints, live cart checkout journeys, pixel deduplication, technical SEO, and merchant dashboard training.</li>
+<li>Commercial Proposal Template (<code class="notranslate">docs/delivery/PROPOSAL_TEMPLATE.md</code>): This file provides a client-ready quotation framework with explicit inclusions, exclusions, prerequisite gates, revision windows, and a phased seven-day delivery schedule.</li>
+<li>Portfolio Proof Protocol (<code class="notranslate">docs/delivery/PORTFOLIO_PROOF_GUIDE.md</code>): This guide establishes the standards for presenting verifiable case studies without fictional claims, using the live demo store <code class="notranslate">fagricastro</code> and its verified theme configuration.</li>
+</ol>
+<hr>
+<h2>Technical Architecture Overview</h2>
+<p>The following table lists the primary components of the theme and where they live in the project:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Physical Path</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme Configuration</td>
+<td><code class="notranslate">twilight.json</code></td>
+<td>Component registry, merchant customizer settings, and locale bindings</td>
+</tr>
+<tr>
+<td>Root Layout</td>
+<td><code class="notranslate">src/views/layouts/master.twig</code></td>
+<td>Accessible bilingual layout with Twilight hooks (<code class="notranslate">head:start</code>, <code class="notranslate">head:end</code>, <code class="notranslate">body:end</code>)</td>
+</tr>
+<tr>
+<td>Page Templates</td>
+<td><code class="notranslate">src/views/pages/</code></td>
+<td>Storefront templates including index, product single, cart, and thank-you pages</td>
+</tr>
+<tr>
+<td>Home Components</td>
+<td><code class="notranslate">src/views/components/home/</code></td>
+<td>Dynamic sections rendered through <code class="notranslate">{% component home %}</code></td>
+</tr>
+<tr>
+<td>Asset Pipeline</td>
+<td><code class="notranslate">webpack.config.js</code></td>
+<td>Webpack 5 pipeline compiling SCSS and ES modules into the public folder</td>
+</tr>
+<tr>
+<td>Verification Matrix</td>
+<td><code class="notranslate">scripts/harness/</code></td>
+<td>Diagnostic scripts enforcing code cleanliness, engine detection, and tracking audits</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>Diagnostic Harness and CLI Commands</h2>
+<p>The verification suite evaluates theme integrity across nine deterministic tiers before code is deployed to live merchant stores:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Verification Target</th>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full 9-Tier Matrix</td>
+<td><code class="notranslate">pnpm run harness</code></td>
+<td>Evaluates all tiers from secrets to store verification</td>
+</tr>
+<tr>
+<td>Skip Asset Rebuild</td>
+<td><code class="notranslate">pnpm run harness:status</code></td>
+<td>Rapid matrix evaluation without re-running webpack</td>
+</tr>
+<tr>
+<td>Repository Secrets Scan</td>
+<td><code class="notranslate">pnpm run harness:secrets</code></td>
+<td>Scans workspace for unmasked OAuth tokens or credentials</td>
+</tr>
+<tr>
+<td>Architecture Qualification</td>
+<td><code class="notranslate">pnpm run harness:qualify</code></td>
+<td>Detects React Vite vs Twig Webpack and Type A vs Type B</td>
+</tr>
+<tr>
+<td>Static Theme Validation</td>
+<td><code class="notranslate">pnpm run harness:validate</code></td>
+<td>Validates <code class="notranslate">twilight.json</code> and Twig lifecycle hooks</td>
+</tr>
+<tr>
+<td>Environment and CLI Check</td>
+<td><code class="notranslate">pnpm run harness:env</code></td>
+<td>Verifies Salla CLI authentication and theme registration</td>
+</tr>
+<tr>
+<td>Git Branch Synchronization</td>
+<td><code class="notranslate">pnpm run harness:git</code></td>
+<td>Confirms local branch aligns with the remote repository</td>
+</tr>
+<tr>
+<td>Pixel and Tracking Audit</td>
+<td><code class="notranslate">pnpm run harness:tracking</code></td>
+<td>Verifies event deduplication and listener cleanup</td>
+</tr>
+<tr>
+<td>Automated Test Suite</td>
+<td><code class="notranslate">pnpm run test:harness</code></td>
+<td>Runs unit tests across all harness components</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>Catalog and Ingestion Tooling</h2>
+<p>You can validate catalog payloads prior to importing 100-product batches into Salla API v2 by running the validator:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Validates pricing keys, image availability, inventory counts, and pilot batch limits</span>
+python scripts/harness/validate_catalog.py path/to/products.json</pre></div>
+<p>Refer to <code class="notranslate">SALLA_OPERATIONAL_TRUTH.md</code> for architectural boundaries, cloud dependency flow, and operational invariants.</p></article>
+<footer><a href="https://github.com/ZiadtahaM/salla-twilight-luxury-pro">View on GitHub</a></footer>
+</main></body></html>
