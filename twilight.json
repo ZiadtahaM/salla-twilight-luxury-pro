@@ -3,6 +3,14 @@
         "ar": "المتجر الفاخر برو",
         "en": "Luxury Pro Bespoke"
     },
+    "version": "1.0.0",
+    "author": {
+        "name": "Ziad Taha",
+        "email": "dev@ziadtaha.pro",
+        "url": "https://github.com/ZiadtahaM"
+    },
+    "theme_name": "Luxury Pro Bespoke",
+    "repo_url": "https://github.com/ZiadtahaM/salla-twilight-luxury-pro",
     "repository": "https://github.com/ZiadtahaM/salla-twilight-luxury-pro",
     "author_email": "dev@ziadtaha.pro",
     "support_url": "https://github.com/ZiadtahaM/salla-twilight-luxury-pro",
