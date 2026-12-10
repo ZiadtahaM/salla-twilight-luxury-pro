@@ -1451,7 +1451,7 @@ function buildTrackingPage(isRtl) {
     <div class="track-card">
       <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:0.5rem;">${isRtl ? 'تتبع شحنتك الفاخرة' : 'Track Your Consignment'}</h1>
       <p style="font-size:0.85rem; color:var(--lux-muted); margin-bottom:2rem;">
-        ${isRtl ? 'أدخل رقم الشحنة أو رقم الطلب المسجل في منصة سلة' : 'Enter your Salla Order ID or SMSA Waybill Number'}
+        ${isRtl ? 'حقل تجريبي: رقم الشحنة في هذا النموذج لا يبحث عن شحنة حقيقية' : 'Sample field: this demo does not look up a real shipment'}
       </p>
 
       <div class="search-row">
@@ -1461,7 +1461,7 @@ function buildTrackingPage(isRtl) {
 
       <div style="background:var(--lux-bg); padding:1.25rem; border:1px solid var(--lux-border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.25rem; font-size:0.85rem; margin-bottom:1.5rem;">
         <div><strong style="color:var(--lux-muted);">${isRtl ? 'رقم الشحنة' : 'Waybill'}:</strong> <span style="font-weight:700;">SMSA-99201481</span></div>
-        <div><strong style="color:var(--lux-muted);">${isRtl ? 'الناقل المعتمد' : 'Carrier'}:</strong> <span style="font-weight:700;">سمسا إكسبريس الفاخر</span></div>
+        <div><strong style="color:var(--lux-muted);">${isRtl ? 'الناقل' : 'Carrier'}:</strong> <span style="font-weight:700;">سمسا إكسبريس الفاخر</span></div>
         <div><strong style="color:var(--lux-muted);">${isRtl ? 'الموعد المتوقع' : 'ETA'}:</strong> <span style="font-weight:700; color:var(--lux-gold);">${isRtl ? 'خلال 24 ساعة' : 'Within 24 Hours'}</span></div>
       </div>
 
