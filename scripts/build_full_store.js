@@ -1576,34 +1576,45 @@ function buildAccountPage(isRtl) {
 // 5. COMPILE AND WRITE ALL 13 ARTIFACTS
 // ============================================================================
 
+// Every generated page carries a demo notice at the top of the body, so a
+// visitor who lands on the storefront directly is told what it is. Injected
+// here, at build time, so the notice cannot drift away from the pages.
+function withDemoNotice(html, isRtl) {
+  const style = 'position:relative;z-index:9999;background:#C5A059;color:#12100E;font-family:system-ui,-apple-system,sans-serif;font-size:0.95rem;line-height:1.5;padding:0.75rem 1rem;text-align:center;font-weight:700';
+  const bar = isRtl
+    ? `<div dir="rtl" role="note" style="${style}">معاينة قالب: هذا متجر تجريبي بعلامة تجارية متخيلة (دار النخبة الفاخرة) وبيانات تجريبية، وليس متجر عميل ولا متجرًا يعمل.</div>`
+    : `<div role="note" style="${style}">Theme preview: this is a demo store on an invented brand (Elite Maison) with sample data. Not a client's store and not trading.</div>`;
+  return html.replace(/<body([^>]*)>/i, (m, attrs) => `<body${attrs}>${bar}`);
+}
+
 console.log('[1/2] Compiling multi-page Salla Twilight luxury storefront artifacts...');
 
 // 1. Home Pages
 const homeAr = buildHomePage(true);
 const homeEn = buildHomePage(false);
-fs.writeFileSync(path.join(DIST_DIR, 'index.html'), homeAr, 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'preview-ar.html'), homeAr, 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'preview-en.html'), homeEn, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'index.html'), withDemoNotice(homeAr, true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'preview-ar.html'), withDemoNotice(homeAr, true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'preview-en.html'), withDemoNotice(homeEn, false), 'utf8');
 
 // 2. Categories Pages
-fs.writeFileSync(path.join(DIST_DIR, 'categories.html'), buildCategoriesPage(true), 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'categories-en.html'), buildCategoriesPage(false), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'categories.html'), withDemoNotice(buildCategoriesPage(true), true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'categories-en.html'), withDemoNotice(buildCategoriesPage(false), false), 'utf8');
 
 // 3. Product Single Pages
-fs.writeFileSync(path.join(DIST_DIR, 'product.html'), buildProductPage(true), 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'product-en.html'), buildProductPage(false), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'product.html'), withDemoNotice(buildProductPage(true), true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'product-en.html'), withDemoNotice(buildProductPage(false), false), 'utf8');
 
 // 4. Cart Pages
-fs.writeFileSync(path.join(DIST_DIR, 'cart.html'), buildCartPage(true), 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'cart-en.html'), buildCartPage(false), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'cart.html'), withDemoNotice(buildCartPage(true), true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'cart-en.html'), withDemoNotice(buildCartPage(false), false), 'utf8');
 
 // 5. Tracking Pages
-fs.writeFileSync(path.join(DIST_DIR, 'tracking.html'), buildTrackingPage(true), 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'tracking-en.html'), buildTrackingPage(false), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'tracking.html'), withDemoNotice(buildTrackingPage(true), true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'tracking-en.html'), withDemoNotice(buildTrackingPage(false), false), 'utf8');
 
 // 6. VIP Account Pages
-fs.writeFileSync(path.join(DIST_DIR, 'account.html'), buildAccountPage(true), 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'account-en.html'), buildAccountPage(false), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'account.html'), withDemoNotice(buildAccountPage(true), true), 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, 'account-en.html'), withDemoNotice(buildAccountPage(false), false), 'utf8');
 
 console.log('[2/2] Successfully generated all 13 artifacts in dist/:');
 console.log('      - index.html & preview-ar.html (Home Arabic RTL)');
