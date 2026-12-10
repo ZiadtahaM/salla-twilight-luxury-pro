@@ -878,8 +878,8 @@ function buildHomePage(isRtl) {
           <p>${isRtl ? 'قسّم على 4 دفعات مع تمارا وتابي' : 'Split in 4 via Tamara & Tabby'}</p>
         </div>
         <div class="trust-item">
-          <h4>${isRtl ? 'منصة سلة برو المعتمدة' : 'Certified Salla Pro Store'}</h4>
-          <p>${isRtl ? 'معاملات آمنة ومشفرة 100%' : '100% secure checkout'}</p>
+          <h4>${isRtl ? 'صفحة قالب' : 'Template page'}</h4>
+          <p>${isRtl ? 'لا تُرسل بيانات ولا تستقبل طلبات' : 'sends no data, takes no orders'}</p>
         </div>
       </div>
     </section>
