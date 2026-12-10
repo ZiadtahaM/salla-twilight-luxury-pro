@@ -154,7 +154,7 @@ const heroImgMobileEn = generateHeroSvg(800, 1000, false);
 const productsData = [
   { id: 'abaya', titleAr: 'عباية مخمل كشميري مطرزة يدويًا', titleEn: 'Hand-Embroidered Cashmere Velvet Abaya', catAr: 'أزياء فاخرة', catEn: 'Haute Couture', price: '1,850.00', badgeAr: 'إصدار حصري (مرقم)', badgeEn: 'Limited Reserve' },
   { id: 'oud', titleAr: 'عطر العود الملكي المعتّق 100 مل', titleEn: 'Royal Aged Oud Crystal Decanter 100ml', catAr: 'عطور خاصة', catEn: 'Private Blend', price: '1,250.00', badgeAr: 'الأكثر طلباً', badgeEn: 'Bestseller' },
-  { id: 'tote', titleAr: 'حقيبة يد هيرمس كلاسيك جلد جملي', titleEn: 'Artisan Bridle Leather Luxury Tote', catAr: 'جلديات فاخرة', catEn: 'Artisan Leather', price: '3,400.00', badgeAr: 'مقتنيات نادرة', badgeEn: 'Private Vault' },
+  { id: 'tote', titleAr: 'حقيبة يد جلد طبيعي كلاسيكية', titleEn: 'Artisan Bridle Leather Luxury Tote', catAr: 'جلديات فاخرة', catEn: 'Artisan Leather', price: '3,400.00', badgeAr: 'مقتنيات نادرة', badgeEn: 'Private Vault' },
   { id: 'teaset', titleAr: 'طقم شاي وبورسلين ملكي مطلي بذهب 24K', titleEn: 'Imperial 24K Gold Trim Porcelain Tea Set', catAr: 'ديكور ومقتنيات', catEn: 'Imperial Living', price: '980.00', badgeAr: 'حرفي يدوي', badgeEn: 'Handcrafted' },
   { id: 'kaftan', titleAr: 'قفطان حرير طبيعي زمردي منسوج', titleEn: 'Royal Emerald Pure Silk Kaftan', catAr: 'أزياء فاخرة', catEn: 'Haute Couture', price: '2,200.00', badgeAr: 'قطعة وحيدة', badgeEn: 'One of One' },
   { id: 'musk', titleAr: 'مسك الغزال الأبيض الصافي في زجاجة كريستال', titleEn: 'Imperial White Musk Crystal Elixir', catAr: 'عطور خاصة', catEn: 'Private Blend', price: '850.00', badgeAr: 'نادر جداً', badgeEn: 'Collector Grade' },
@@ -614,7 +614,7 @@ function getDrawer(isRtl) {
         ${isRtl ? 'معاينة السلة الكاملة' : 'View Full Cart'}
       </a>
       <a href="https://salla.sa" target="_blank" style="display:block; text-align:center; padding:0.9rem; background:var(--lux-gold); color:#000; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">
-        ${isRtl ? 'إتمام الطلب عبر سلة برو' : 'Checkout with Salla Pro'}
+        ${isRtl ? 'إتمام الطلب' : 'Checkout'}
       </a>
     </div>
   </aside>
@@ -684,7 +684,7 @@ function getFooter(isRtl) {
         </ul>
       </div>
       <div>
-        <h4>${isRtl ? 'الدفع والأمان والاعتماد' : 'Payments & Compliance'}</h4>
+        <h4>${isRtl ? 'الدفع والطلبات' : 'Payments & orders'}</h4>
         <p style="font-size:0.8rem; margin-bottom:1rem; color:#A8A49C;">
           ${isRtl ? 'صفحة قالب: لا تُرسل بيانات ولا تستقبل طلبات.' : 'Template page: sends no data and takes no orders.'}
         </p>
@@ -1385,7 +1385,7 @@ function buildCartPage(isRtl) {
       </div>
 
       <a href="https://salla.sa" target="_blank" style="display:block; text-align:center; margin-top:1.5rem;" class="btn-checkout">
-        ${isRtl ? 'المتابعة لإتمام الدفع في سلة برو' : 'Proceed to Salla Checkout'}
+        ${isRtl ? 'المتابعة لإتمام الدفع' : 'Proceed to checkout'}
       </a>
     </aside>
   </main>
@@ -1557,7 +1557,7 @@ function buildAccountPage(isRtl) {
       <div class="order-card">
         <div>
           <strong>#SL-771204</strong>
-          <div style="font-size:0.8rem; color:var(--lux-muted);">${isRtl ? '1 قطعة: حقيبة يد هيرمس كلاسيك' : '1 item: Artisan Handcrafted Leather Tote'}</div>
+          <div style="font-size:0.8rem; color:var(--lux-muted);">${isRtl ? '1 قطعة: حقيبة يد جلد طبيعي كلاسيكية' : '1 item: Artisan Handcrafted Leather Tote'}</div>
           <span style="font-size:0.75rem; color:#2e7d32; font-weight:600;">${isRtl ? 'تم التوصيل بنجاح' : 'Delivered'}</span>
         </div>
         <div style="text-align:end;">
