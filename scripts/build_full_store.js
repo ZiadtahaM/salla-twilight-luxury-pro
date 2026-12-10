@@ -719,7 +719,7 @@ function buildHomePage(isRtl) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${isRtl ? 'دار النخبة الفاخرة | المتجر الرسمي المعتمد' : 'Elite Maison | Official Luxury Boutique'}</title>
+  <title>${isRtl ? 'دار النخبة الفاخرة | متجر تجريبي لقالب سلة — Dar El Nokhba, a demo store' : 'Elite Maison | Demo store for a Salla theme'}</title>
   <style>
     ${LUXURY_CSS}
     
@@ -738,6 +738,11 @@ function buildHomePage(isRtl) {
     .hero-content {
       position: relative; z-index: 10; max-width: 820px; margin: 0 auto;
       padding: 4rem 1.5rem; text-align: center; color: #fff;
+    }
+    .hero-demo-notice {
+      display: block; max-width: 640px; margin: 0 auto 1.5rem; padding: 0.9rem 1.1rem;
+      border: 1px solid var(--lux-gold); background: rgba(197, 160, 89, 0.14);
+      color: #F3EFE7; font-size: 0.95rem; line-height: 1.7; text-align: center;
     }
     .hero-eyebrow {
       display: inline-block; font-size: 0.8rem; text-transform: uppercase;
@@ -846,6 +851,7 @@ function buildHomePage(isRtl) {
       </picture>
       <div class="hero-overlay"></div>
       <div class="hero-content">
+        <div class="hero-demo-notice" role="note">${isRtl ? 'هذا متجر تجريبي لعرض قالب سلة: علامة متخيلة، ومنتجات وبيانات تجريبية. ليس متجرًا حقيقيًا ولا يستقبل طلبات.' : 'This is a demonstration store for a Salla theme: an invented brand, sample products and sample data. It is not a real shop and it takes no orders.'}</div>
         <span class="hero-eyebrow">${isRtl ? 'تشكيلة الشتاء الحصرية | إصدار محدود' : 'Winter 2026 Private Reserve'}</span>
         <h1 class="hero-title">${isRtl ? 'الأناقة في أبهى صورها والتفرد الذي يليق بك' : 'Timeless Luxury, Crafted to Perfection'}</h1>
         <p class="hero-subtitle">${isRtl ? 'مقتنيات نادرة صُممت بحرفية متناهية لتلبي ذوق النخبة الباحثين عن الأصالة المطلقة والتفرد.' : 'Handpicked rare pieces designed for discerning connoisseurs who appreciate pure craftsmanship.'}</p>

@@ -6,6 +6,10 @@
 {% set banner = component.fields|default({}) %}
 
 <section aria-label="{{ banner.title|default('مجموعة الرفاهية الاستثنائية') }}" class="lux-hero">
+  <div role="note" class="hero-demo-notice" style="position:relative;z-index:11;margin:0;padding:0.9rem 1.1rem;background:#1b1916;color:#F3EFE7;border-bottom:1px solid #C5A059;font-size:0.95rem;line-height:1.7;text-align:center">
+    هذا متجر تجريبي لعرض قالب سلة: علامة متخيلة، ومنتجات وبيانات تجريبية. ليس متجرًا حقيقيًا ولا يستقبل طلبات.
+    <span dir="ltr" style="display:block;margin-top:0.35rem;font-size:0.85rem;opacity:0.85">This is a demonstration store for a Salla theme: an invented brand, sample products and sample data. It is not a real shop and it takes no orders.</span>
+  </div>
   {# Background Image with smooth subtle parallax scale #}
   <img 
     src="{{ banner.desktop_image|default(banner.mobile_image)|default('https://images.unsplash.com/photo-1547949003-9792a18a2601?q=80&w=1920&auto=format&fit=crop') }}" 
