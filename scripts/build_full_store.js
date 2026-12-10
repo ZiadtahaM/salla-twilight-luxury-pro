@@ -662,11 +662,8 @@ function getFooter(isRtl) {
           <span class="brand-logo" style="color:#fff; font-size:1.3rem;">${isRtl ? 'دار النخبة الفاخرة' : 'ELITE MAISON'}</span>
         </div>
         <p style="font-size:0.85rem; line-height:1.8; max-width:360px; color:#A8A49C;">
-          ${isRtl ? 'بوتيك سعودي رفيع المستوى مصمم ومبني وفق أرقى معايير الفخامة العالمية على منصة سلة برو بواسطة شركاء سalla المعتمدين.' : 'A premier Saudi luxury boutique engineered to the highest global standards on Salla Pro by certified Salla Partners.'}
+          ${isRtl ? 'بوتيك سعودي رفيع المستوى، مثال على قالب متجر سلة أعددته.' : 'A Saudi luxury boutique mock-up, built as a sample Salla theme.'}
         </p>
-        <div style="margin-top:1.25rem; font-size:0.75rem; color:#888;">
-          ${isRtl ? 'السجل التجاري: 1010892014 | الرقم الضريبي: 301294829100003' : 'CR: 1010892014 | VAT ID: 301294829100003'}
-        </div>
       </div>
       <div>
         <h4>${isRtl ? 'التسوق والاستكشاف' : 'Explore Boutique'}</h4>
@@ -689,7 +686,7 @@ function getFooter(isRtl) {
       <div>
         <h4>${isRtl ? 'الدفع والأمان والاعتماد' : 'Payments & Compliance'}</h4>
         <p style="font-size:0.8rem; margin-bottom:1rem; color:#A8A49C;">
-          ${isRtl ? 'معاملات مشفرة 100% معتمدة من البنك المركزي السعودي (ساما) عبر بوابة سلة.' : '100% encrypted & SAMA approved via Salla Payments.'}
+          ${isRtl ? 'صفحة قالب: لا تُرسل بيانات ولا تستقبل طلبات.' : 'Template page: sends no data and takes no orders.'}
         </p>
         <div style="font-size:0.8rem; color:#D4AF37; font-weight:600; line-height:1.8;">
           Mada &bull; Visa &bull; Mastercard &bull; Apple Pay &bull; Tamara &bull; Tabby
@@ -698,7 +695,7 @@ function getFooter(isRtl) {
     </div>
     <div class="footer-bar">
       <span>&copy; 2026 ${isRtl ? 'دار النخبة الفاخرة. جميع الحقوق محفوظة.' : 'Elite Maison. All Rights Reserved.'}</span>
-      <span>Certified Salla Pro Partner Theme &bull; Twilight Engine</span>
+      <span>${isRtl ? 'قالب متجر سلة &bull; صفحة عرض بلا بيانات' : 'Salla theme template &bull; demo page, no data'}</span>
     </div>
   </footer>
   `;
